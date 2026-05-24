@@ -1,0 +1,94 @@
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: "Gorditas", serif;
+  overflow-x:hidden;
+}
+
+.hero {
+  width:100%;
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+  background:url('peppa.gif') center center / cover no-repeat;
+}
+
+#mud-container {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.splash {
+  position:absolute;
+  border-radius:50%;
+  opacity:0;
+  background: repeating-conic-gradient(#6b4423 0 3%, transparent 0 11%), repeating-conic-gradient(transparent 0 5%, #6b4423 0 7%) 50% / 60% 60%, repeating-conic-gradient(transparent 0 7%, #6b4423 0 9%) 50% / 70% 70%, radial-gradient(#6b4423 28%, transparent 0);
+  background-repeat:no-repeat;
+  filter: blur(8px) contrast(1);
+  transform:scale(0);
+  animation:splashIn .8s ease-out forwards;
+}
+
+@keyframes splashIn {
+  from {
+    transform:scale(.1);
+    opacity:0;
+  }
+
+  to {
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+.content {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+  color:white;
+  text-align:center;
+  text-shadow: 2px 2px 0 #000, 4px 4px 12px rgba(0,0,0,.4);
+}
+
+.details {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg, #caa06a, #f4d6a0);
+  padding:40px;
+}
+
+.card {
+  background:white;
+  border-radius:30px;
+  padding:48px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  font-size:2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s;
+}
+
+.card.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card span {
+  text-transform: uppercase;
+}
